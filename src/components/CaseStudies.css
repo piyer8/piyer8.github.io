@@ -21,11 +21,9 @@
 
 .work-grid {
   display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
+  flex-direction: column;
   width: 100%;
   gap: 12px;
-  align-content: start;
 }
 
 @media (max-width: 768px) {

@@ -1,7 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import './WorkCard.css';
 
-function WorkCard({ title, description, icons, path, bg, textColor }) {
+function WorkCard({ eyebrow, title, description, thumbnail, path, accent, liveUrl }) {
   const navigate = useNavigate();
 
   function handleClick(e) {
@@ -16,29 +16,36 @@ function WorkCard({ title, description, icons, path, bg, textColor }) {
   }
 
   return (
-    <Link
-      to={path}
-      onClick={handleClick}
-      className="wc"
-      style={{ '--wc-bg': bg, '--wc-text': textColor }}
-    >
-      <div className="wc-icons">
-        {icons.map((src, i) => (
-          <img
-            key={src}
-            src={src}
-            alt=""
-            className={i > 0 ? 'wc-icon--secondary' : ''}
-          />
-        ))}
+    <div className="wc">
+      <div className="wc-thumb">
+        <img src={thumbnail} alt={title} />
       </div>
-      <div className="wc-reveal">
-        <div className="wc-reveal-inner">
-          <span className="wc-title">{title}</span>
-          <span className="wc-desc">{description}</span>
+      <div className="wc-body">
+        <span className="wc-eyebrow">{eyebrow}</span>
+        <h3 className="wc-title">{title}</h3>
+        <p className="wc-desc">{description}</p>
+        <div className="wc-actions">
+          <Link
+            to={path}
+            onClick={handleClick}
+            className="wc-btn wc-btn--primary"
+            style={{ '--wc-accent': accent }}
+          >
+            View Case study
+          </Link>
+          {liveUrl && (
+            <a
+              href={liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="wc-btn wc-btn--outline"
+            >
+              View Live
+            </a>
+          )}
         </div>
       </div>
-    </Link>
+    </div>
   );
 }
 
